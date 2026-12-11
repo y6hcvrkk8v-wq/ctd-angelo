@@ -156,12 +156,15 @@ def vague(numero):
             envoyer("ver")
     if numero >= 5:
         pause(2)
-        for i in range(numero - 3):
-            envoyer("virus")
+        for i in range(numero - 1):
+            envoyer("ver")
     if numero == nombre_vagues:
         pause(3)
         afficher("Alerte : rançongiciel détecté !")
         envoyer("rancongiciel")
+      if numero >= 4:
+        for i in range(numero // 2):
+            envoyer("ver")
 
 
 
