@@ -110,19 +110,20 @@ def quand_paquet_touche(defense, paquet, degats):
     elif defense == "firewall" and paquet == "virus":
         degats = degats / 2
     return degats
-
-
-# Un paquet est bloqué (sa vie tombe à 0).
+    # Un paquet est bloqué (sa vie tombe à 0).
 #   recompense : les crédits prévus dans les réglages
 def quand_paquet_bloque(paquet, recompense):
     return recompense
-
+    if numero >= 6:
+        envoyer("chiffre")
 
 # Une vague commence.
 #   numero : le numéro de la vague
 #   on renvoie les crédits donnés au début de la vague (0 = rien)
 def quand_vague_commence(numero):
     credits = 0
+    elif defense == "firewall" and paquet == "chiffre":
+        degats = 0
     return credits
 
 
@@ -163,6 +164,11 @@ def vague(numero):
         envoyer("rancongiciel")
 
 
+
+   if numero >= 6:
+       envoyer("chiffre")
+
+
 # =============================================================================
 #  ZONE 4 : TES CRÉATIONS (des appels de fonction)
 # =============================================================================
@@ -194,5 +200,7 @@ def vague(numero):
 creer_defense("filtre_ids", nom="Filtre IDS", prix=70, degats=10, portee=150, cadence=2, couleur="blanc", forme="antenne")
 creer_amelioration("filtre_ids", "A", nom="Filtre rapide", prix=50, cadence=1)
 creer_amelioration("filtre_ids", "B", nom="Filtre longue portee", prix=45, portee=60)
-
+creer_paquet("chiffre", nom="Paquet chiffré",
+    vie=80, vitesse=90, attaque=4, recompense=12,
+    couleur="rose", forme="cadenas")
 lancer(globals())# ne touche pas à cette ligne : elle lance le jeu
